@@ -211,6 +211,27 @@ function getTemplateFiles() {
 }
 
 // ============================================================================
+// PUBLICATIONS AS DATA
+// ============================================================================
+
+/**
+ * Publish the publication list as /publications.json so other sites (e.g.
+ * agyaglikci.github.io) render it instead of keeping their own copy.
+ */
+function writePublicationsJson() {
+  const pubs = loadMetadata('publications');
+  const out = {
+    generated: new Date().toISOString(),
+    source: 'https://sal-research.github.io/',
+    theses: pubs.theses,
+    selected_publications: pubs.selected_publications,
+    other_publications: pubs.other_publications
+  };
+  fs.writeFileSync(path.join(outputDir, 'publications.json'), JSON.stringify(out, null, 1));
+  console.log(`  → publications.json (${pubs.publications.length} entries)`);
+}
+
+// ============================================================================
 // MAIN BUILD PROCESS
 // ============================================================================
 
@@ -231,6 +252,8 @@ async function build() {
   // Process templates
   const templates = getTemplateFiles();
   templates.forEach(templateFile => processTemplate(templateFile, globals));
+
+  writePublicationsJson();
 
   console.log('\nBuild completed!');
 }
