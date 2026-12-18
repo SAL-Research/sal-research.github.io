@@ -67,7 +67,7 @@ module.exports = {
     },
     {
       name: 'Zeynep Hüma Karapınar',
-      role: 'Research Intern',
+      role: 'Affiliated Researcher',
       photo: 'photos/team/zeynep-huma-karapinar.jpg',
       linkedin: 'https://www.linkedin.com/in/zeynep-hüma-karapınar/',
       github: 'https://github.com/humakrpnr13',
